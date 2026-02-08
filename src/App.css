@@ -2,37 +2,163 @@
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   font-size: calc(10px + 2vmin);
   color: white;
+  padding: 20px;
 }
 
-.App-link {
+.App-header h1 {
+  margin-bottom: 10px;
   color: #61dafb;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.App-header p {
+  margin-bottom: 30px;
+  font-size: 16px;
+  color: #ccc;
+}
+
+.error-tests {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.error-component {
+  background-color: #3a3f47;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 10px;
+}
+
+.error-component h3 {
+  color: #ff6b6b;
+  margin-bottom: 10px;
+}
+
+.error-component p {
+  color: #ccc;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+.error-button {
+  background-color: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+.error-button:hover {
+  background-color: #ff5252;
+}
+
+.manual-tests {
+  background-color: #3a3f47;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 10px;
+}
+
+.manual-tests h3 {
+  color: #4ecdc4;
+  margin-bottom: 15px;
+}
+
+.manual-tests .error-button {
+  background-color: #4ecdc4;
+  margin: 5px;
+}
+
+.manual-tests .error-button:hover {
+  background-color: #45b7b8;
+}
+
+.instructions {
+  background-color: #3a3f47;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px 10px;
+  text-align: left;
+  max-width: 600px;
+}
+
+.instructions h3 {
+  color: #61dafb;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.instructions ol {
+  color: #ccc;
+  line-height: 1.6;
+}
+
+.instructions li {
+  margin-bottom: 8px;
+}
+
+.error-fallback {
+  background-color: #ff6b6b;
+  border: 2px solid #ff5252;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px;
+  color: white;
+}
+
+.error-fallback h2 {
+  margin-bottom: 10px;
+}
+
+.error-fallback p {
+  margin-bottom: 15px;
+}
+
+.error-fallback button {
+  background-color: white;
+  color: #ff6b6b;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.error-fallback button:hover {
+  background-color: #f8f9fa;
+}
+
+@media (max-width: 768px) {
+  .error-tests {
+    grid-template-columns: 1fr;
   }
-  to {
-    transform: rotate(360deg);
+
+  .App-header {
+    padding: 10px;
+  }
+
+  .error-component,
+  .manual-tests,
+  .instructions {
+    margin: 10px 5px;
+    padding: 15px;
   }
 }

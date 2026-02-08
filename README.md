@@ -1,46 +1,118 @@
-# Getting Started with Create React App
+# XrayRadar Error Testing Project
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This React project is designed to test the XrayRadar error logging library by intentionally triggering various types of errors and logging them to your XrayRadar dashboard.
 
-## Available Scripts
+## Setup Instructions
 
-In the project directory, you can run:
+### 1. Get Your XrayRadar Token
 
-### `npm start`
+1. Visit [XrayRadar Dashboard](https://xrayradar.com/dashboard/tokens)
+2. Create a new token or copy an existing one
+3. Replace `YOUR_XRAYRADAR_TOKEN` in `src/index.tsx` with your actual token
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### 2. Install Dependencies
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm install
+```
 
-### `npm test`
+### 3. Start the Development Server
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm start
+```
 
-### `npm run build`
+The application will open at `http://localhost:3000`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Error Testing Features
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+This application includes several types of error tests:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Automatic Error Tests
 
-### `npm run eject`
+- **TypeError Test**: Triggers a null reference error
+- **ReferenceError Test**: Triggers an undefined variable error
+- **Async Error Test**: Triggers an asynchronous operation error
+- **RangeError Test**: Triggers a stack overflow error
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Manual Error Tests
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- **Capture Manual Error**: Manually captures an exception using XrayRadar
+- **Capture Manual Message**: Manually captures a message using XrayRadar
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## How to Use
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+1. **Configure XrayRadar**: Make sure you've replaced the token in `src/index.tsx`
+2. **Start the app**: Run `npm start`
+3. **Trigger errors**: Click the various buttons to trigger different types of errors
+4. **Monitor dashboard**: Check your XrayRadar dashboard at https://xrayradar.com/dashboard to see the logged errors
 
-## Learn More
+## Error Types Explained
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### TypeError
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Occurs when you try to access a property of a null or undefined object.
+
+### ReferenceError
+
+Occurs when you try to access a variable that hasn't been declared.
+
+### Async Error
+
+Occurs in asynchronous operations when promises are rejected.
+
+### RangeError
+
+Occurs when a numeric value is outside the allowed range of values.
+
+## XrayRadar Configuration
+
+The XrayRadar provider is configured with:
+
+- **Auto-capture**: Automatically captures unhandled errors
+- **Unhandled rejections**: Captures promise rejections
+- **Environment**: Set to 'development'
+- **Version**: Set to '1.0.0'
+
+## Error Boundary
+
+The application includes a custom error boundary that catches React errors and provides a fallback UI while still logging the error to XrayRadar.
+
+## Expected Behavior
+
+When you trigger errors:
+
+1. The error will be caught by the error boundary (for React errors)
+2. The error will be logged to XrayRadar
+3. You'll see the error in your XrayRadar dashboard
+4. The app may show an error fallback UI or continue running depending on the error type
+
+## Troubleshooting
+
+### Errors Not Appearing in Dashboard
+
+1. Verify your XrayRadar token is correct
+2. Check your network connection
+3. Ensure the token has the proper permissions
+4. Check the browser console for any XrayRadar-related errors
+
+### App Crashes Completely
+
+1. Some errors (like stack overflow) may crash the entire app
+2. Restart the development server if needed
+3. Use the manual error tests for safer testing
+
+## Technologies Used
+
+- **React 18** with TypeScript
+- **@xrayradar/react** for error logging
+- **CSS Grid** for responsive layout
+- **Error Boundaries** for React error handling
+
+## Development
+
+To modify the error tests:
+
+- Edit `src/App.tsx` to add new error types
+- Update `src/App.css` for styling changes
+- Modify `src/index.tsx` for XrayRadar configuration changes
